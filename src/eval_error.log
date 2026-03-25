@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "C:\dev\project el ta5arog\sleep classification\src\evaluate.py", line 362, in plot_shap_importance
+    ax.barh(
+    ~~~~~~~^
+        list(range(len(sorted_vals)))[::-1], sorted_vals,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        color=colors, edgecolor="white", linewidth=0.5,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\El3atty\AppData\Roaming\Python\Python313\site-packages\matplotlib\axes\_axes.py", line 2834, in barh
+    patches = self.bar(x=left, height=height, width=width, bottom=y,
+                       align=align, data=data, **kwargs)
+  File "C:\Users\El3atty\AppData\Roaming\Python\Python313\site-packages\matplotlib\__init__.py", line 1524, in inner
+    return func(
+        ax,
+        *map(cbook.sanitize_sequence, args),
+        **{k: cbook.sanitize_sequence(v) for k, v in kwargs.items()})
+  File "C:\Users\El3atty\AppData\Roaming\Python\Python313\site-packages\matplotlib\axes\_axes.py", line 2583, in bar
+    x, height, width, y, linewidth, hatch = np.broadcast_arrays(
+                                            ~~~~~~~~~~~~~~~~~~~^
+        # Make args iterable too.
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        np.atleast_1d(x), height, width, y, linewidth, hatch)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\El3atty\AppData\Roaming\Python\Python313\site-packages\numpy\lib\_stride_tricks_impl.py", line 544, in broadcast_arrays
+    shape = _broadcast_shape(*args)
+  File "C:\Users\El3atty\AppData\Roaming\Python\Python313\site-packages\numpy\lib\_stride_tricks_impl.py", line 419, in _broadcast_shape
+    b = np.broadcast(*args[:32])
+ValueError: shape mismatch: objects cannot be broadcast to a single shape.  Mismatch is between arg 2 with shape (10, 5, 5) and arg 3 with shape (10,).
